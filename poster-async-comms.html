@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Async Comms</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #F2EDE6;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+    padding: 40px 20px;
+  }
+  .poster {
+    width: 640px;
+    background: #FDF8F3;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 6px 48px rgba(160,110,70,0.1);
+  }
+  /* Soft top accent — just a gentle colour strip, no harsh lines */
+  .top-accent {
+    background: #E8D9C8;
+    padding: 12px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .top-accent-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #8C6E52;
+  }
+  .top-accent-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #C49A72;
+  }
+
+  .main { padding: 40px 40px 0; }
+
+  /* Title */
+  .title-area {
+    display: flex;
+    align-items: flex-end;
+    gap: 28px;
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1.5px solid #E8D9C8;
+  }
+  .title-left { flex: 1; }
+  h1 {
+    font-family: 'Lora', serif;
+    font-size: 80px;
+    line-height: 0.88;
+    font-weight: 400;
+    color: #2E1F0E;
+    letter-spacing: -2px;
+  }
+  h1 em {
+    font-style: italic;
+    color: #A0663C;
+  }
+  .title-note {
+    font-size: 13px;
+    color: #9C8070;
+    margin-top: 12px;
+    line-height: 1.5;
+    max-width: 280px;
+  }
+
+  /* Pill stack — soft, rounded */
+  .pill-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+    width: 152px;
+  }
+  .pill-item {
+    background: #FDF8F3;
+    border: 1.5px solid #E0CEBC;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #5C3D22;
+    text-align: center;
+  }
+  .pill-item.filled {
+    background: #A0663C;
+    border-color: #A0663C;
+    color: #FDF8F3;
+  }
+
+  /* Connection block */
+  .connection-block {
+    background: #FFF3E8;
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .cb-icon {
+    width: 36px; height: 36px;
+    background: #FFDDBB;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+  .cb-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #4A2C10;
+    margin-bottom: 5px;
+  }
+  .cb-body {
+    font-size: 13px;
+    color: #7A5438;
+    line-height: 1.6;
+  }
+
+  /* Two-col rules */
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .rule-card {
+    background: #F5EEE6;
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .rule-card.soft-green { background: #EDF5EC; }
+  .rc-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #A08060;
+    margin-bottom: 10px;
+  }
+  .rc-label.green { color: #4A7A48; }
+  .rc-item {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #2E1F0E;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    line-height: 1.3;
+  }
+  .rc-item:last-child { border-bottom: none; }
+  .rc-sub {
+    font-size: 11.5px;
+    font-weight: 400;
+    color: #8C7060;
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  /* Quote banner */
+  .quote-banner {
+    background: #3D2410;
+    border-radius: 16px;
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 0;
+  }
+  .qb-quote {
+    font-family: 'Lora', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: #F5E8D8;
+    line-height: 1.4;
+    flex: 1;
+  }
+  .qb-quote strong {
+    color: #F5A86A;
+    font-style: normal;
+  }
+  .qb-aside {
+    font-size: 10px;
+    color: #7A6050;
+    writing-mode: vertical-rl;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1.5px solid #E8D9C8;
+    margin-top: 20px;
+  }
+  .footer-chips { display: flex; gap: 8px; }
+  .fchip {
+    background: #F5EEE6;
+    color: #8C6040;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 12px;
+  }
+  .footer-note {
+    font-size: 11px;
+    color: #C0A888;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="top-accent">
+    <span class="top-accent-label">Comms Principles</span>
+    <div class="top-accent-dot"></div>
+    <span class="top-accent-label">Async Edition</span>
+  </div>
+  <div class="main">
+    <div class="title-area">
+      <div class="title-left">
+        <h1>Async<br><em>Comms</em></h1>
+        <p class="title-note">Async can feel distant — so we have to work a little harder to build rhythm and real connection.</p>
+      </div>
+      <div class="pill-stack">
+        <div class="pill-item filled">AI enhances</div>
+        <div class="pill-item">Format well</div>
+        <div class="pill-item filled">Email = official</div>
+        <div class="pill-item">Slack = quick</div>
+        <div class="pill-item filled">Make noise</div>
+      </div>
+    </div>
+
+    <div class="connection-block">
+      <div class="cb-icon">☀</div>
+      <div>
+        <div class="cb-title">Build your rhythm</div>
+        <div class="cb-body">Async doesn't mean isolated. Reach out proactively, check in often, and create a steady beat of communication — even when there's no urgent task. Connection takes intention.</div>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div class="rule-card">
+        <div class="rc-label">Right channel, right time</div>
+        <div class="rc-item">
+          Email
+          <div class="rc-sub">Official, approvals, important announcements</div>
+        </div>
+        <div class="rc-item">
+          Slack
+          <div class="rc-sub">Everyday back-and-forth, quick loops</div>
+        </div>
+      </div>
+      <div class="rule-card soft-green">
+        <div class="rc-label green">Golden rules</div>
+        <div class="rc-item">
+          AI assists, you write
+          <div class="rc-sub">Use AI to enhance and correct — never to replace your voice.</div>
+        </div>
+        <div class="rc-item">
+          Formatting matters
+          <div class="rc-sub">Structure = clarity = respect for your reader.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-banner">
+      <div class="qb-quote">
+        Err on the side of <strong>over-communication.</strong><br>Silence is not the same as efficiency.
+      </div>
+      <div class="qb-aside">always</div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-chips">
+      <span class="fchip">reach out</span>
+      <span class="fchip">make noise</span>
+      <span class="fchip">no tumbleweed</span>
+    </div>
+    <span class="footer-note">Team Handbook ✦</span>
+  </div>
+</div>
+</body>
+</html>

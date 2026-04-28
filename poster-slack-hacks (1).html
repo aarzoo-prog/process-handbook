@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slack Hacks</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #EDE8F5;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Quicksand', sans-serif;
+    padding: 40px 20px;
+  }
+  .poster {
+    width: 640px;
+    background: #FDFBFF;
+    border-radius: 28px;
+    padding: 46px 44px 36px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 6px 48px rgba(140,110,200,0.13);
+  }
+  .blob1 {
+    position: absolute; top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    background: #D9F0E8;
+    border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+    z-index: 0;
+  }
+  .blob2 {
+    position: absolute; bottom: -40px; left: -40px;
+    width: 180px; height: 180px;
+    background: #FDE8F0;
+    border-radius: 40% 60% 30% 70% / 60% 40% 60% 40%;
+    z-index: 0;
+  }
+  .blob3 {
+    position: absolute; top: 220px; left: -20px;
+    width: 90px; height: 90px;
+    background: #FFF3C4;
+    border-radius: 50%;
+    z-index: 0; opacity: 0.7;
+  }
+  .content { position: relative; z-index: 1; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #EDE8F5;
+    color: #7C5CBF;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 74px;
+    line-height: 0.92;
+    color: #2D1F4E;
+    margin-bottom: 8px;
+    letter-spacing: -2px;
+    font-weight: 300;
+  }
+  h1 em {
+    font-style: italic;
+    color: #8B5CF6;
+  }
+  .tagline {
+    font-size: 13px;
+    color: #9A8BB0;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 28px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+    margin-bottom: 12px;
+  }
+  .hack-card {
+    border-radius: 18px;
+    padding: 17px 17px 15px;
+  }
+  .hack-card.mint   { background: #E8F7F2; }
+  .hack-card.butter { background: #FFF8E1; }
+  .hack-card.blush  { background: #FDE8F0; }
+  .hack-card.sky    { background: #E4F0FC; }
+  .hack-card.lav    { background: #EDE8F5; }
+  .hack-num {
+    font-size: 10px;
+    color: #B0A4C8;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+    display: block;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .hack-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #2D1F4E;
+    margin-bottom: 5px;
+    line-height: 1.3;
+  }
+  .hack-body {
+    font-size: 12.5px;
+    font-weight: 400;
+    color: #5A4E72;
+    line-height: 1.6;
+  }
+  .hack-body code {
+    background: rgba(139,92,246,0.12);
+    color: #7C5CBF;
+    font-family: 'Courier New', monospace;
+    font-size: 11.5px;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .public-tip {
+    background: #E4F0FC;
+    border-radius: 14px;
+    padding: 15px 18px;
+    font-size: 13px;
+    color: #2A4A6E;
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+  .public-tip strong { color: #1A5A9E; font-weight: 700; }
+  .big-tip {
+    background: #2D1F4E;
+    border-radius: 20px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .tip-dot {
+    width: 8px; height: 8px;
+    background: #A78BFA;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+  .big-tip p {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #D4C8F0;
+  }
+  .big-tip strong { color: #C4B0FF; }
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .tag {
+    display: inline-block;
+    background: #EDE8F5;
+    color: #7C5CBF;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    margin-right: 6px;
+  }
+  .footer-note {
+    font-size: 12px;
+    color: #B0A4C8;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="blob1"></div>
+  <div class="blob2"></div>
+  <div class="blob3"></div>
+  <div class="content">
+    <div class="eyebrow">✦ Team Playbook</div>
+    <h1>Slack<br><em>Hacks</em></h1>
+    <div class="tagline">little habits that make a big difference</div>
+    <div class="grid">
+      <div class="hack-card mint">
+        <span class="hack-num">01</span>
+        <div class="hack-title">Follow the suffixes</div>
+        <div class="hack-body">Channels have names for a reason — <code>#proj</code> <code>#temp</code> <code>#team</code> <code>#help</code>. Use them, always.</div>
+      </div>
+      <div class="hack-card butter">
+        <span class="hack-num">02</span>
+        <div class="hack-title">Threads, always</div>
+        <div class="hack-body">Keep replies nested. Channels stay clean, conversations stay findable.</div>
+      </div>
+      <div class="hack-card blush">
+        <span class="hack-num">03</span>
+        <div class="hack-title">Set reminders</div>
+        <div class="hack-body">Flag it, snooze it, "Set for Later" it. Never lose a message to the scroll.</div>
+      </div>
+      <div class="hack-card sky">
+        <span class="hack-num">04</span>
+        <div class="hack-title">Channels over DMs</div>
+        <div class="hack-body">Default to channels unless it's genuinely sensitive. Keep knowledge visible and shared.</div>
+      </div>
+      <div class="hack-card lav" style="grid-column: 1 / -1;">
+        <span class="hack-num">05</span>
+        <div class="hack-title">Mute freely · Leave without guilt</div>
+        <div class="hack-body">You can read public channels without joining — just browse when needed. Mute what doesn't need your full attention. Less noise, same access.</div>
+      </div>
+    </div>
+    <div class="public-tip">
+      <strong>Loop people in:</strong> Anyone can tag someone in a public channel to let them know about something — no need to ask them to join first. If it's just an FYI, the "Let them know" feature does the job.
+    </div>
+    <div class="big-tip">
+      <div class="tip-dot"></div>
+      <p>No <strong>@channel</strong> in large groups — save it for genuine emergencies in small ones. Let every conversation flow to <strong>clear conclusions and next steps.</strong></p>
+    </div>
+    <div class="footer">
+      <div>
+        <span class="tag">#threads</span>
+        <span class="tag">#channels</span>
+        <span class="tag">#async</span>
+      </div>
+      <div class="footer-note">conversations → conclusions ✦</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

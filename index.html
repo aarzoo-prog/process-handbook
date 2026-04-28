@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Process Handbook — NavGurukul</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1E2A22;
+    --muted: #7A8C80;
+    --bg: #EEF0EC;
+    --surface: #F8FAF7;
+    --border: #DCE3D8;
+    --accent: #3D6B4F;
+    --accent-light: #E0EDE5;
+    --warm: #B85C2A;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── Ticker ── */
+  .ticker-wrap { background: var(--ink); overflow: hidden; }
+  .ticker-track {
+    display: flex;
+    white-space: nowrap;
+    animation: ticker 30s linear infinite;
+  }
+  .ticker-track:hover { animation-play-state: paused; }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  .ticker-item {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #8FB09A;
+    padding: 9px 28px;
+    opacity: 0.9;
+  }
+  .ticker-item .sep { color: #C4845A; margin: 0 6px; }
+
+  /* ── Nav ── */
+  nav {
+    background: var(--surface);
+    border-bottom: 1.5px solid var(--border);
+    padding: 0 48px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 58px;
+  }
+  .nav-logo {
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    padding: 5px 14px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 4px; list-style: none; }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 999px;
+    transition: background 0.18s, color 0.18s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover { background: var(--accent-light); color: var(--accent); }
+
+  /* ── Hero ── */
+  .hero {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 64px 48px 52px;
+    display: block;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 82px;
+    line-height: 0.88;
+    font-weight: 400;
+    color: var(--ink);
+    letter-spacing: -1px;
+    margin-bottom: 18px;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero-desc {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--muted);
+    max-width: 440px;
+    line-height: 1.7;
+  }
+
+
+
+  /* ── Divider ── */
+  .divider { border: none; border-top: 1.5px solid var(--border); margin: 0 48px; }
+
+  /* ── Section head ── */
+  .section-head {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 44px 48px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+  .section-note {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ── Grid ── */
+  .grid {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 48px 80px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 24px;
+  }
+
+  /* ── Cards ── */
+  .poster-card {
+    background: var(--surface);
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 20px rgba(30,42,34,0.07);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+  .poster-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(30,42,34,0.12);
+  }
+
+  .card-thumb {
+    width: 100%;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    position: relative;
+    background: var(--bg);
+  }
+  .card-thumb iframe {
+    width: 180%;
+    height: 180%;
+    border: none;
+    transform: scale(0.555);
+    transform-origin: top left;
+    pointer-events: none;
+  }
+
+  .card-dot {
+    position: absolute;
+    top: 14px; right: 14px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    z-index: 2;
+  }
+
+  .card-body { padding: 18px 20px 20px; flex: 1; display: flex; flex-direction: column; }
+
+  .card-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    align-self: flex-start;
+  }
+
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .card-desc {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1.6;
+    flex: 1;
+    margin-bottom: 16px;
+  }
+  .card-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--bg);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .card-arrow {
+    position: absolute;
+    bottom: 18px; right: 18px;
+    width: 30px; height: 30px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    font-size: 13px;
+    opacity: 0;
+    transition: opacity 0.18s;
+  }
+  .poster-card:hover .card-arrow { opacity: 1; }
+
+  /* Per-card colour themes */
+  .theme-comms    .card-tag { background: #FEF0E6; color: #B05020; }
+  .theme-comms    .card-dot { background: #F4B98A; }
+  .theme-slack    .card-tag { background: #EDE3FA; color: #6A4A9C; }
+  .theme-slack    .card-dot { background: #C5AEE8; }
+  .theme-cross    .card-tag { background: #E8F5EC; color: #3E6848; }
+  .theme-cross    .card-dot { background: #9ACAAA; }
+  .theme-public   .card-tag { background: #E4EEFA; color: #2A5A9C; }
+  .theme-public   .card-dot { background: #90B8E8; }
+  .theme-escalate .card-tag { background: #EDE3FA; color: #6A4A9C; }
+  .theme-escalate .card-dot { background: #C5AEE8; }
+
+  /* ── Modal ── */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(20,30,22,0.55);
+    backdrop-filter: blur(6px);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(20,30,22,0.22);
+    max-width: 760px;
+    width: 100%;
+    max-height: 92vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    animation: modalIn 0.22s ease;
+  }
+  @keyframes modalIn {
+    from { transform: translateY(16px) scale(0.97); opacity: 0; }
+    to   { transform: translateY(0) scale(1); opacity: 1; }
+  }
+
+  .modal-header {
+    background: var(--ink);
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    border-radius: 20px 20px 0 0;
+  }
+  .modal-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8FB09A;
+  }
+  .modal-close {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: #8FB09A;
+    border-radius: 50%;
+    width: 28px; height: 28px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.18s;
+  }
+  .modal-close:hover { background: rgba(255,255,255,0.2); }
+
+  .modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+  }
+  .modal-body iframe {
+    width: 100%;
+    min-height: 580px;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(20,30,22,0.10);
+  }
+
+  .modal-actions {
+    padding: 14px 20px;
+    border-top: 1.5px solid var(--border);
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    flex-shrink: 0;
+  }
+  .btn {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+    border: none;
+    transition: background 0.18s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-ghost { background: var(--accent-light); color: var(--accent); }
+  .btn-ghost:hover { background: #CDE0D5; }
+  .btn-solid { background: var(--accent); color: #fff; }
+  .btn-solid:hover { background: #2E5239; }
+
+  /* ── Footer ── */
+  footer {
+    background: var(--ink);
+    padding: 28px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .footer-logo {
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    padding: 5px 14px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .footer-note { font-size: 12px; font-weight: 600; color: #4A6050; }
+  .footer-note span { color: #8FB09A; }
+
+  /* ── Responsive ── */
+  @media (max-width: 720px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 40px 20px 32px; grid-template-columns: 1fr; }
+    .hero h1 { font-size: 54px; }
+    .hero-meta { text-align: left; }
+    .divider { margin: 0 20px; }
+    .section-head { padding: 28px 20px 16px; }
+    .grid { padding: 0 20px 48px; }
+    footer { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Ticker -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item">Async Comms<span class="sep">◆</span></span>
+    <span class="ticker-item">Slack Hacks<span class="sep">◆</span></span>
+    <span class="ticker-item">Cross-Team Working<span class="sep">◆</span></span>
+    <span class="ticker-item">Building in Public<span class="sep">◆</span></span>
+    <span class="ticker-item">Escalation Matrix<span class="sep">◆</span></span>
+    <span class="ticker-item">Process Handbook<span class="sep">◆</span></span>
+    <span class="ticker-item">Async Comms<span class="sep">◆</span></span>
+    <span class="ticker-item">Slack Hacks<span class="sep">◆</span></span>
+    <span class="ticker-item">Cross-Team Working<span class="sep">◆</span></span>
+    <span class="ticker-item">Building in Public<span class="sep">◆</span></span>
+    <span class="ticker-item">Escalation Matrix<span class="sep">◆</span></span>
+    <span class="ticker-item">Process Handbook<span class="sep">◆</span></span>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav>
+  <a class="nav-logo" href="#">NavGurukul</a>
+  <ul class="nav-links">
+    <li><a href="#guidelines">All Guides</a></li>
+    <li><a href="#comms-anchor">Comms</a></li>
+    <li><a href="#process-anchor">Processes</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">✦ NavGurukul · How We Work</div>
+    <h1>Process<br><em>Handbook</em></h1>
+    <p class="hero-desc">Quick-reference guidelines for how we communicate, collaborate, and resolve issues. Bookmark it, share it, live it.</p>
+  </div>
+
+</section>
+
+<hr class="divider">
+
+<div class="section-head" id="guidelines">
+  <h2 class="section-title">Process Guidelines</h2>
+  <span class="section-note">Click any card to open</span>
+</div>
+
+<!-- Cards -->
+<div class="grid">
+
+  <a class="poster-card theme-comms" href="#" onclick="openModal('async'); return false;" id="comms-anchor">
+    <div class="card-dot"></div>
+    <div class="card-thumb">
+      <iframe src="poster-async-comms.html" scrolling="no" title="Async Comms"></iframe>
+    </div>
+    <div class="card-body">
+      <span class="card-tag">Comms</span>
+      <h3 class="card-title">Async Comms</h3>
+      <p class="card-desc">Build rhythm and real connection in an async-first environment — channel guides, golden rules, and the case for over-communication.</p>
+      <div class="card-chips">
+        <span class="chip">Email</span>
+        <span class="chip">Slack</span>
+        <span class="chip">AI assists</span>
+      </div>
+    </div>
+    <div class="card-arrow">→</div>
+  </a>
+
+  <a class="poster-card theme-slack" href="#" onclick="openModal('slack'); return false;">
+    <div class="card-dot"></div>
+    <div class="card-thumb">
+      <iframe src="poster-slack-hacks.html" scrolling="no" title="Slack Hacks"></iframe>
+    </div>
+    <div class="card-body">
+      <span class="card-tag">Slack</span>
+      <h3 class="card-title">Slack Hacks</h3>
+      <p class="card-desc">Five habits that keep conversations clean and findable — suffixes, threads, reminders, and when not to @channel.</p>
+      <div class="card-chips">
+        <span class="chip">Threads</span>
+        <span class="chip">Channels</span>
+        <span class="chip">Loop-in</span>
+      </div>
+    </div>
+    <div class="card-arrow">→</div>
+  </a>
+
+  <a class="poster-card theme-cross" href="#" onclick="openModal('cross'); return false;" id="process-anchor">
+    <div class="card-dot"></div>
+    <div class="card-thumb">
+      <iframe src="poster-cross-team.html" scrolling="no" title="Cross-Team Working"></iframe>
+    </div>
+    <div class="card-body">
+      <span class="card-tag">Collaboration</span>
+      <h3 class="card-title">Cross-Team Working</h3>
+      <p class="card-desc">Full context, specific asks, clear timelines, visible dependencies, one POC. The five rules for clean cross-team collaboration.</p>
+      <div class="card-chips">
+        <span class="chip">Context</span>
+        <span class="chip">Clarity</span>
+        <span class="chip">Escalate early</span>
+      </div>
+    </div>
+    <div class="card-arrow">→</div>
+  </a>
+
+  <a class="poster-card theme-public" href="#" onclick="openModal('public'); return false;">
+    <div class="card-dot"></div>
+    <div class="card-thumb">
+      <iframe src="poster-building-in-public.html" scrolling="no" title="Building in Public"></iframe>
+    </div>
+    <div class="card-body">
+      <span class="card-tag">Culture</span>
+      <h3 class="card-title">Building in Public</h3>
+      <p class="card-desc">Default to open channels, show the messy middle, record every meeting, and share monthly GBU updates.</p>
+      <div class="card-chips">
+        <span class="chip">Open by default</span>
+        <span class="chip">GBU monthly</span>
+        <span class="chip">Record calls</span>
+      </div>
+    </div>
+    <div class="card-arrow">→</div>
+  </a>
+
+  <a class="poster-card theme-escalate" href="#" onclick="openModal('escalation'); return false;">
+    <div class="card-dot"></div>
+    <div class="card-thumb">
+      <iframe src="poster-escalation-matrix.html" scrolling="no" title="Escalation Matrix"></iframe>
+    </div>
+    <div class="card-body">
+      <span class="card-tag">Resolution</span>
+      <h3 class="card-title">Escalation Matrix</h3>
+      <p class="card-desc">Five levels from team resolution to CEO — who to go to, when, and how fast. Plus when to skip the line for safety concerns.</p>
+      <div class="card-chips">
+        <span class="chip">5 levels</span>
+        <span class="chip">Response times</span>
+        <span class="chip">Safety</span>
+      </div>
+    </div>
+    <div class="card-arrow">→</div>
+  </a>
+
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-title">Guide</span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <iframe id="modal-iframe" src="" title="Poster preview"></iframe>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Close</button>
+      <a class="btn btn-solid" id="modal-open-link" href="#" target="_blank">Open full page ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <span class="footer-logo">NavGurukul</span>
+  <span class="footer-note">Process Handbook · <span>navgurukul.org</span></span>
+</footer>
+
+<script>
+  const posters = {
+    async:      { title: 'Async Comms',       src: 'poster-async-comms.html' },
+    slack:      { title: 'Slack Hacks',        src: 'poster-slack-hacks.html' },
+    cross:      { title: 'Cross-Team Working', src: 'poster-cross-team.html' },
+    public:     { title: 'Building in Public', src: 'poster-building-in-public.html' },
+    escalation: { title: 'Escalation Matrix',  src: 'poster-escalation-matrix.html' },
+  };
+
+  function openModal(key) {
+    const p = posters[key];
+    document.getElementById('modal-title').textContent = p.title;
+    document.getElementById('modal-iframe').src = p.src;
+    document.getElementById('modal-open-link').href = p.src;
+    document.getElementById('modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+    document.getElementById('modal-iframe').src = '';
+    document.body.style.overflow = '';
+  }
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('modal')) closeModal();
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>

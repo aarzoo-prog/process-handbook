@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cross Team Functioning</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #E6EEE8;
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Nunito', sans-serif;
+    padding: 40px 20px;
+  }
+  .poster {
+    width: 640px;
+    background: #F8FBF8;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 6px 48px rgba(60,100,70,0.10);
+    position: relative;
+  }
+
+  /* Soft background shapes */
+  .bg-circle {
+    position: absolute; top: -70px; right: -70px;
+    width: 260px; height: 260px;
+    background: #D4EAD8;
+    border-radius: 50%;
+    z-index: 0;
+  }
+  .bg-blob {
+    position: absolute; bottom: -50px; left: -50px;
+    width: 200px; height: 200px;
+    background: #FFF0E0;
+    border-radius: 50% 60% 40% 70%;
+    z-index: 0;
+  }
+
+  .content { position: relative; z-index: 1; }
+
+  .top-strip {
+    background: #3E6648;
+    padding: 12px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ts-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #A8D4B0;
+  }
+  .ts-dots { display: flex; gap: 6px; }
+  .ts-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+  }
+  .ts-dot.sage { background: #7EC49A; }
+  .ts-dot.peach { background: #F4B98A; }
+  .ts-dot.lav { background: #C5AEE0; }
+
+  .hero { padding: 36px 40px 0; }
+  .hero-over {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #7AAE88;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    line-height: 0.9;
+    color: #1E3828;
+    margin-bottom: 6px;
+  }
+  h1 em {
+    font-style: italic;
+    color: #4A8E60;
+    font-weight: 400;
+  }
+  .hero-sub {
+    font-size: 13.5px;
+    color: #6A8A72;
+    line-height: 1.5;
+    max-width: 340px;
+    margin-top: 10px;
+    margin-bottom: 30px;
+  }
+
+  /* Steps */
+  .steps { padding: 0 40px; }
+  .step-row {
+    display: flex;
+    gap: 14px;
+    align-items: stretch;
+    margin-bottom: 10px;
+  }
+  .step-num-col {
+    width: 32px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-start;
+    padding-top: 14px;
+  }
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: #AACAB2;
+    font-style: italic;
+  }
+  .step-card {
+    flex: 1;
+    border-radius: 14px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .sc-sage   { background: #E8F5EC; }
+  .sc-peach  { background: #FEF3E8; }
+  .sc-lav    { background: #F0EAFA; }
+  .sc-sky    { background: #E8F2FC; }
+  .sc-butter { background: #FFFAE8; }
+  .sc-rose   { background: #FCE8EE; }
+
+  .sc-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-sage   { background: #5EAA78; }
+  .dot-peach  { background: #E8974A; }
+  .dot-lav    { background: #9B72CC; }
+  .dot-sky    { background: #4A90C4; }
+  .dot-butter { background: #C8A010; }
+  .dot-rose   { background: #C45878; }
+
+  .sc-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1E3828;
+    margin-bottom: 3px;
+    line-height: 1.2;
+  }
+  .sc-body {
+    font-size: 12.5px;
+    color: #5A7862;
+    line-height: 1.5;
+  }
+  .sc-body strong { color: #3E6648; }
+
+  /* Escalate card */
+  .escalate {
+    margin: 10px 40px 0;
+    background: #1E3828;
+    border-radius: 18px;
+    padding: 20px 26px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .esc-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-style: italic;
+    color: #F4B98A;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .esc-text {}
+  .esc-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #A8D4B0;
+    margin-bottom: 4px;
+  }
+  .esc-body {
+    font-size: 12.5px;
+    color: #7AAE88;
+    line-height: 1.6;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    border-top: 1.5px solid #D4EAD8;
+  }
+  .f-chips { display: flex; gap: 8px; }
+  .fchip {
+    background: #E8F5EC;
+    color: #3E6648;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 12px;
+  }
+  .f-note {
+    font-size: 11px;
+    color: #AACAB2;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="bg-circle"></div>
+  <div class="bg-blob"></div>
+  <div class="content">
+    <div class="top-strip">
+      <span class="ts-label">Team Operating Manual</span>
+      <div class="ts-dots">
+        <div class="ts-dot sage"></div>
+        <div class="ts-dot peach"></div>
+        <div class="ts-dot lav"></div>
+      </div>
+    </div>
+    <div class="hero">
+      <div class="hero-over">// how we work together</div>
+      <h1>Cross<br><em>Team</em><br>Working</h1>
+      <p class="hero-sub">Good cross-team work isn't magic — it's clarity, context, and a little bit of courage to ask and escalate.</p>
+    </div>
+    <div class="steps">
+      <div class="step-row">
+        <div class="step-num-col"><span class="step-num">01</span></div>
+        <div class="step-card sc-sage">
+          <div class="sc-dot dot-sage"></div>
+          <div>
+            <div class="sc-title">Give full context</div>
+            <div class="sc-body">Don't make people guess. Bring the whole picture, every time.</div>
+          </div>
+        </div>
+        <div class="step-num-col"><span class="step-num">02</span></div>
+        <div class="step-card sc-peach">
+          <div class="sc-dot dot-peach"></div>
+          <div>
+            <div class="sc-title">Be specific in your ask</div>
+            <div class="sc-body">Vague asks get vague results. Spell it out clearly.</div>
+          </div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num-col"><span class="step-num">03</span></div>
+        <div class="step-card sc-sky">
+          <div class="sc-dot dot-sky"></div>
+          <div>
+            <div class="sc-title">Clarify timelines</div>
+            <div class="sc-body">Name the deadline upfront. Don't let "ASAP" do all the work.</div>
+          </div>
+        </div>
+        <div class="step-num-col"><span class="step-num">04</span></div>
+        <div class="step-card sc-lav">
+          <div class="sc-dot dot-lav"></div>
+          <div>
+            <div class="sc-title">Highlight dependencies</div>
+            <div class="sc-body">Surface what's blocking what. Make invisible links visible.</div>
+          </div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num-col"><span class="step-num">05</span></div>
+        <div class="step-card sc-butter" style="flex: 1;">
+          <div class="sc-dot dot-butter"></div>
+          <div>
+            <div class="sc-title">One clear point of contact</div>
+            <div class="sc-body">One voice per side. No parallel threads, no mixed signals — <strong>one POC per conversation.</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="escalate">
+      <div class="esc-mark">!</div>
+      <div class="esc-text">
+        <div class="esc-title">Escalate early, not eventually</div>
+        <div class="esc-body">Conflicting priorities, approaches, or blockers don't resolve on their own. Bring it up before it quietly becomes a bigger problem.</div>
+      </div>
+    </div>
+    <div class="footer">
+      <div class="f-chips">
+        <span class="fchip">context</span>
+        <span class="fchip">clarity</span>
+        <span class="fchip">escalate</span>
+      </div>
+      <span class="f-note">Team Handbook ✦</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

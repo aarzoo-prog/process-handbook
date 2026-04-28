@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Building in Public</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #EEE8F2;
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Nunito', sans-serif;
+    padding: 40px 20px;
+  }
+  .poster {
+    width: 640px;
+    background: #FBF8FD;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 6px 48px rgba(100,70,140,0.10);
+    position: relative;
+  }
+
+  /* Soft background blobs */
+  .bg1 {
+    position: absolute; top: -80px; right: -80px;
+    width: 280px; height: 280px;
+    background: #EAD9F5;
+    border-radius: 50%;
+    z-index: 0;
+  }
+  .bg2 {
+    position: absolute; bottom: -60px; left: -50px;
+    width: 200px; height: 200px;
+    background: #FFE8D6;
+    border-radius: 60% 40% 50% 50%;
+    z-index: 0;
+  }
+  .bg3 {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 300px; height: 300px;
+    background: #F5F0FF;
+    border-radius: 50%;
+    z-index: 0; opacity: 0.5;
+  }
+
+  .content { position: relative; z-index: 1; }
+
+  /* Header */
+  .top-strip {
+    background: #6A4A9C;
+    padding: 12px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ts-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #CDB8F0;
+  }
+  .ts-pills { display: flex; gap: 6px; }
+  .ts-pill {
+    width: 24px; height: 8px;
+    border-radius: 999px;
+  }
+  .tp1 { background: #C5A8F0; }
+  .tp2 { background: #F5A88A; opacity: 0.8; }
+  .tp3 { background: #A8D4C0; opacity: 0.8; }
+
+  /* Hero */
+  .hero { padding: 38px 40px 0; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #EDE3FA;
+    color: #6A4A9C;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 76px;
+    line-height: 0.88;
+    font-weight: 400;
+    color: #2A1A44;
+    letter-spacing: -1px;
+    margin-bottom: 10px;
+  }
+  h1 em {
+    font-style: italic;
+    color: #8B5CF6;
+  }
+  .hero-sub {
+    font-size: 13.5px;
+    color: #8878A8;
+    line-height: 1.6;
+    max-width: 360px;
+    margin-bottom: 30px;
+  }
+
+  /* Principles */
+  .principles { padding: 0 40px; }
+  .p-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .p-card {
+    border-radius: 16px;
+    padding: 16px 18px;
+  }
+  .pc-lav    { background: #EDE3FA; }
+  .pc-peach  { background: #FEF0E6; }
+  .pc-mint   { background: #E6F5EE; }
+  .pc-butter { background: #FEF8E2; }
+  .pc-sky    { background: #E4EEFA; }
+
+  .p-icon-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 7px;
+  }
+  .p-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-lav    { background: #8B5CF6; }
+  .dot-peach  { background: #E8924A; }
+  .dot-mint   { background: #48AA78; }
+  .dot-butter { background: #C8A010; }
+  .dot-sky    { background: #4880C4; }
+
+  .p-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #2A1A44;
+    line-height: 1.3;
+  }
+  .p-body {
+    font-size: 12.5px;
+    color: #6A5888;
+    line-height: 1.55;
+  }
+  .p-body strong { color: #5A3A80; font-weight: 700; }
+
+  /* Record meetings — full width */
+  .record-card {
+    background: #E6F5EE;
+    border-radius: 16px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+  .rc-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #48AA78;
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+  .rc-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1A4030;
+    margin-bottom: 4px;
+  }
+  .rc-body {
+    font-size: 12.5px;
+    color: #3A6050;
+    line-height: 1.6;
+  }
+  .rc-body strong { color: #1A6040; }
+
+  /* GBU block */
+  .gbu {
+    margin: 0 40px;
+    background: #2A1A44;
+    border-radius: 18px;
+    padding: 20px 26px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .gbu-letters {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 54px;
+    font-style: italic;
+    color: #EDD9A3;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .gbu-text {}
+  .gbu-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #C5AEE0;
+    margin-bottom: 4px;
+  }
+  .gbu-body {
+    font-size: 12.5px;
+    color: #9080B8;
+    line-height: 1.6;
+  }
+  .gbu-tags {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .gtag {
+    background: rgba(197,174,224,0.15);
+    color: #C5AEE0;
+    border: 1px solid rgba(197,174,224,0.3);
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    border-top: 1.5px solid #EAD9F5;
+  }
+  .f-chips { display: flex; gap: 8px; }
+  .fchip {
+    background: #EDE3FA;
+    color: #6A4A9C;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 12px;
+  }
+  .f-note {
+    font-size: 11px;
+    color: #B0A0CC;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="bg1"></div>
+  <div class="bg2"></div>
+  <div class="bg3"></div>
+  <div class="content">
+    <div class="top-strip">
+      <span class="ts-label">Culture Principles</span>
+      <div class="ts-pills">
+        <div class="ts-pill tp1"></div>
+        <div class="ts-pill tp2"></div>
+        <div class="ts-pill tp3"></div>
+      </div>
+    </div>
+    <div class="hero">
+      <div class="eyebrow">✦ How we share</div>
+      <h1>Building<br><em>in Public</em></h1>
+      <p class="hero-sub">Share openly, share often. The team learns fastest when they can see the thinking behind the work — not just the finished result.</p>
+    </div>
+    <div class="principles">
+      <div class="p-grid">
+        <div class="p-card pc-lav">
+          <div class="p-icon-row">
+            <div class="p-dot dot-lav"></div>
+            <div class="p-title">Public over private</div>
+          </div>
+          <div class="p-body">Default to open channels. Private channels and DMs are the exception, not the norm.</div>
+        </div>
+        <div class="p-card pc-peach">
+          <div class="p-icon-row">
+            <div class="p-dot dot-peach"></div>
+            <div class="p-title">Share process + progress</div>
+          </div>
+          <div class="p-body">Don't just share the polished outcome. Show the messy middle too — it's where the learning lives.</div>
+        </div>
+        <div class="p-card pc-butter">
+          <div class="p-icon-row">
+            <div class="p-dot dot-butter"></div>
+            <div class="p-title">Avoid DMs by default</div>
+          </div>
+          <div class="p-body">If it's not sensitive personal info, it probably belongs in a channel where others can benefit.</div>
+        </div>
+        <div class="p-card pc-sky">
+          <div class="p-icon-row">
+            <div class="p-dot dot-sky"></div>
+            <div class="p-title">GBUs — monthly</div>
+          </div>
+          <div class="p-body">Good, Bad, Ugly updates — honest, cohesive, shared with the whole team every month.</div>
+        </div>
+      </div>
+      <div class="record-card">
+        <div class="rc-dot"></div>
+        <div>
+          <div class="rc-title">Record every meeting</div>
+          <div class="rc-body">Use <strong>Granola, AudioNote, or ZoomNotes</strong> for every call — no exceptions. Then share the notes on the <strong>relevant channel or thread</strong> so everyone stays in the loop, even if they weren't there.</div>
+        </div>
+      </div>
+    </div>
+    <div class="gbu">
+      <div class="gbu-letters">GBU</div>
+      <div class="gbu-text">
+        <div class="gbu-title">Good · Bad · Ugly — every month</div>
+        <div class="gbu-body">One honest, cohesive update. Share the wins, the stumbles, and the things that need saying. Transparency builds trust.</div>
+        <div class="gbu-tags">
+          <span class="gtag">Good</span>
+          <span class="gtag">Bad</span>
+          <span class="gtag">Ugly</span>
+          <span class="gtag">Monthly</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <div class="f-chips">
+        <span class="fchip">open</span>
+        <span class="fchip">honest</span>
+        <span class="fchip">build together</span>
+      </div>
+      <span class="f-note">Team Handbook ✦</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

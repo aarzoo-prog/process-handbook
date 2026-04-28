@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escalation Matrix</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #EBE6F0;
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Nunito', sans-serif;
+    padding: 40px 20px;
+  }
+
+  .poster {
+    width: 640px;
+    background: #FBF8FD;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 6px 48px rgba(100,70,140,0.10);
+    position: relative;
+  }
+
+  /* Soft bg blobs */
+  .bg1 {
+    position: absolute; top: -70px; right: -70px;
+    width: 240px; height: 240px;
+    background: #FFE4D6;
+    border-radius: 50%;
+    z-index: 0;
+  }
+  .bg2 {
+    position: absolute; bottom: -50px; left: -40px;
+    width: 180px; height: 180px;
+    background: #D8EEF8;
+    border-radius: 60% 40% 50% 50%;
+    z-index: 0;
+  }
+
+  .content { position: relative; z-index: 1; }
+
+  /* Top strip */
+  .top-strip {
+    background: #3D2A5C;
+    padding: 12px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ts-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #C5AEE8;
+  }
+  .ts-dots { display: flex; gap: 6px; }
+  .ts-dot { width: 7px; height: 7px; border-radius: 50%; }
+  .td1 { background: #F4B98A; }
+  .td2 { background: #A8D4C0; }
+  .td3 { background: #C5AEE8; }
+
+  /* Hero */
+  .hero { padding: 36px 40px 0; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #EDE3FA;
+    color: #6A4A9C;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    line-height: 0.88;
+    font-weight: 400;
+    color: #2A1A44;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+  h1 em {
+    font-style: italic;
+    color: #8B5CF6;
+  }
+  .subtitle {
+    font-size: 13px;
+    color: #9A8BB0;
+    font-weight: 600;
+    margin-bottom: 28px;
+    letter-spacing: 0.3px;
+  }
+  .subtitle span { margin: 0 6px; color: #D0C0E8; }
+
+  /* Levels */
+  .levels { padding: 0 40px; display: flex; flex-direction: column; gap: 0; margin-bottom: 16px; }
+
+  .level-card {
+    border-radius: 14px;
+    padding: 14px 18px;
+    display: grid;
+    grid-template-columns: 72px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+  .l1 { background: #E8F5EC; }
+  .l2 { background: #E4EEFA; }
+  .l3 { background: #FFF8E2; }
+  .l4 { background: #FEF0E6; }
+  .l5 { background: #EDE3FA; }
+
+  .level-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .level-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .l1 .level-label { color: #3E8858; }
+  .l2 .level-label { color: #2A6AAC; }
+  .l3 .level-label { color: #9A7A10; }
+  .l4 .level-label { color: #C05A28; }
+  .l5 .level-label { color: #6A4A9C; }
+
+  .level-icon { font-size: 24px; line-height: 1; }
+
+  .level-body h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #2A1A44;
+    margin-bottom: 2px;
+  }
+  .level-body .desc {
+    font-size: 12px;
+    color: #6A5888;
+    margin-bottom: 2px;
+    font-weight: 500;
+  }
+  .level-body .example {
+    font-size: 11.5px;
+    font-style: italic;
+    font-weight: 600;
+  }
+  .l1 .example { color: #3E8858; }
+  .l2 .example { color: #2A6AAC; }
+  .l3 .example { color: #9A7A10; }
+  .l4 .example { color: #C05A28; }
+  .l5 .example { color: #6A4A9C; }
+
+  .timing {
+    text-align: right;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.7;
+    white-space: nowrap;
+  }
+  .timing .lbl {
+    font-size: 9.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    opacity: 0.65;
+  }
+  .l1 .timing { color: #3E8858; }
+  .l2 .timing { color: #2A6AAC; }
+  .l3 .timing { color: #9A7A10; }
+  .l4 .timing { color: #C05A28; }
+  .l5 .timing { color: #6A4A9C; }
+
+  /* Connector line */
+  .connector {
+    width: 2px; height: 8px;
+    margin: 0 auto;
+    border-radius: 2px;
+    opacity: 0.3;
+    background: #9A8BB0;
+    margin-bottom: 4px;
+  }
+
+  /* Bottom boxes */
+  .bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 0 40px;
+    margin-bottom: 0;
+  }
+  .info-box {
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .info-box.skip { background: #FDEAEA; }
+  .info-box.pnc  { background: #FFF8E2; }
+
+  .info-box h3 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .skip h3 { color: #B03030; }
+  .pnc  h3 { color: #9A7A10; }
+
+  .info-box ul { list-style: none; }
+  .info-box ul li {
+    font-size: 12px;
+    font-weight: 600;
+    color: #3A2A50;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    display: flex;
+    gap: 7px;
+    align-items: flex-start;
+    line-height: 1.45;
+  }
+  .info-box ul li:last-child { border-bottom: none; }
+  .info-box ul li::before { content: "●"; color: #B03030; flex-shrink: 0; font-size: 8px; margin-top: 4px; }
+  .info-box p {
+    font-size: 12px;
+    font-weight: 500;
+    color: #5A4860;
+    line-height: 1.6;
+  }
+  .info-box p strong { font-weight: 700; color: #2A1A44; }
+
+  /* Footer */
+  .footer {
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    border-top: 1.5px solid #EAD9F5;
+  }
+  .f-chips { display: flex; gap: 8px; }
+  .fchip {
+    background: #EDE3FA;
+    color: #6A4A9C;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 12px;
+  }
+  .f-note {
+    font-size: 11px;
+    color: #B0A0CC;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="bg1"></div>
+  <div class="bg2"></div>
+  <div class="content">
+    <div class="top-strip">
+      <span class="ts-label">People &amp; Culture</span>
+      <div class="ts-dots">
+        <div class="ts-dot td1"></div>
+        <div class="ts-dot td2"></div>
+        <div class="ts-dot td3"></div>
+      </div>
+    </div>
+    <div class="hero">
+      <div class="eyebrow">✦ Internal Use Only</div>
+      <h1>Escalation<br><em>Matrix</em></h1>
+      <p class="subtitle">Start at Level 1 <span>·</span> move up if unresolved <span>·</span> act in good faith</p>
+    </div>
+
+    <div class="levels">
+
+      <div class="level-card l1">
+        <div class="level-badge">
+          <span class="level-label">Level 1</span>
+          <span class="level-icon">🌱</span>
+        </div>
+        <div class="level-body">
+          <h2>Team Resolution</h2>
+          <p class="desc">Direct conversation or team check-in</p>
+          <p class="example">"Can we align on who owns this task?"</p>
+        </div>
+        <div class="timing">
+          <div class="lbl">resolve in</div>
+          <div>3–5 days</div>
+        </div>
+      </div>
+
+      <div class="connector"></div>
+
+      <div class="level-card l2">
+        <div class="level-badge">
+          <span class="level-label">Level 2</span>
+          <span class="level-icon">👤</span>
+        </div>
+        <div class="level-body">
+          <h2>Manager / Campus Scrum Leader</h2>
+          <p class="desc">1:1 or catch-up · brief Slack note first helps</p>
+          <p class="example">"Blocked on a cross-team dependency for 2 weeks"</p>
+        </div>
+        <div class="timing">
+          <div class="lbl">ack</div>
+          <div>2 days</div>
+          <div class="lbl" style="margin-top:4px">resolve</div>
+          <div>7 days</div>
+        </div>
+      </div>
+
+      <div class="connector"></div>
+
+      <div class="level-card l3">
+        <div class="level-badge">
+          <span class="level-label">Level 3</span>
+          <span class="level-icon">👥</span>
+        </div>
+        <div class="level-body">
+          <h2>Skip Manager / Senior Lead</h2>
+          <p class="desc">Async email or Slack first · offer a call if needed</p>
+          <p class="example">"Manager hasn't responded in 10 days, issue still open"</p>
+        </div>
+        <div class="timing">
+          <div class="lbl">ack</div>
+          <div>2 days</div>
+          <div class="lbl" style="margin-top:4px">resolve</div>
+          <div>10 days</div>
+        </div>
+      </div>
+
+      <div class="connector"></div>
+
+      <div class="level-card l4">
+        <div class="level-badge">
+          <span class="level-label">Level 4</span>
+          <span class="level-icon">🧡</span>
+        </div>
+        <div class="level-body">
+          <h2>People &amp; Culture (PnC)</h2>
+          <p class="desc">After Level 3 · or directly for safety / behaviour / culture</p>
+          <p class="example">"Persistent hostile feedback from a team lead"</p>
+        </div>
+        <div class="timing">
+          <div class="lbl">ack</div>
+          <div>1 day</div>
+          <div class="lbl" style="margin-top:4px">resolve</div>
+          <div>7 days</div>
+        </div>
+      </div>
+
+      <div class="connector"></div>
+
+      <div class="level-card l5">
+        <div class="level-badge">
+          <span class="level-label">Level 5</span>
+          <span class="level-icon">🏢</span>
+        </div>
+        <div class="level-body">
+          <h2>CEO / Directors</h2>
+          <p class="desc">Email only · include all prior steps · PnC or CEO Office copied</p>
+          <p class="example">"Unresolved ethics concern after all prior levels"</p>
+        </div>
+        <div class="timing">
+          <div class="lbl">ack</div>
+          <div>2 days</div>
+          <div class="lbl" style="margin-top:4px">resolve</div>
+          <div>case-by-case</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="bottom-grid">
+      <div class="info-box skip">
+        <h3>Skip the Line Immediately</h3>
+        <ul>
+          <li>Safety risk or physical threat → PnC now</li>
+          <li>Sexual harassment → ICC + PnC</li>
+          <li>Significant behavioural concern → PnC directly</li>
+        </ul>
+      </div>
+      <div class="info-box pnc">
+        <h3>PnC Can Always Be Copied</h3>
+        <p>For any <strong>behavioural, cultural, or safety concern</strong> — copy PnC from Level 1 onwards as an FYI, or reach out directly at any point. You don't need to exhaust the line first.</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="f-chips">
+        <span class="fchip">5 levels</span>
+        <span class="fchip">safety first</span>
+        <span class="fchip">good faith</span>
+      </div>
+      <span class="f-note">Team Handbook ✦</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>
